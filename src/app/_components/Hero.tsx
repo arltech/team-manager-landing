@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { motion, type Variants } from "motion/react";
 import { ArrowRight } from "lucide-react";
-import { CursorSpotlight } from "./CursorSpotlight";
 import { DashboardCarousel } from "./DashboardCarousel";
 
 const QUIZ_PATH = "/diagnostico";
@@ -25,7 +24,6 @@ const heroItem: Variants = {
 export function Hero() {
   return (
     <section className="hero-gradient relative overflow-hidden">
-      <CursorSpotlight size={680} color="rgba(99, 102, 241, 0.55)" opacity={0.22} />
       <motion.div
         className="max-w-5xl mx-auto px-6 pt-24 pb-24 md:pt-32 md:pb-32 text-center"
         initial="hidden"

@@ -40,8 +40,8 @@
   --color-hero-to: var(--hero-to);
   --color-primary-vibrant: var(--primary-vibrant);
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: "Manrope", "Inter", sans-serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Fraunces", Georgia, serif;
 
   /* Display sizes — used in hero/section titles */
   --text-display-sm: 28px;
@@ -49,98 +49,105 @@
   --text-display-lg: 44px;
   --text-display-xl: 56px;
 
-  /* Micro sizes — used in eyebrows, deltas, monospace tags */
-  --text-micro: 9px;
-  --text-mini: 10px;
+  /* Micro sizes — used in eyebrows, deltas, tags */
+  --text-micro: 11px;
+  --text-mini: 12px;
 
-  --radius-sm: 0.45rem;
-  --radius-md: 0.6rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1.05rem;
-  --radius-2xl: 1.35rem;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 12px;
 
-  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.05), 0 1px 2px -1px rgb(0 0 0 / 0.04);
-  --shadow-card-hover: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06);
-  --shadow-glow-primary: 0 0 16px rgb(0 40 142 / 0.2), 0 0 32px rgb(0 40 142 / 0.1);
+  --shadow-card: none;
+  --shadow-card-hover: 0 1px 2px 0 rgb(0 0 0 / 0.04), 0 2px 6px -2px rgb(0 0 0 / 0.05);
+  --shadow-glow-primary: none;
 }
 
-/* Minds Team Manager — Light Theme (primary) */
+/* Team Manager — Premium Minimalista (Rams). Neutros quentes + 1 acento verde. */
 :root {
-  --background: #fbf8ff;
-  --foreground: #1a1b22;
+  --background: #faf8f4;
+  --foreground: #1c1a17;
   --card: #ffffff;
-  --card-foreground: #1a1b22;
+  --card-foreground: #1c1a17;
 
-  --primary: #1e3a8a;
+  --primary: #1f4d36;
   --primary-foreground: #ffffff;
-  --primary-container: #3b82f6;
-  --primary-vibrant: #6366f1;
+  --primary-container: #2d6b4a;
+  --primary-vibrant: #1f4d36;
 
-  --secondary: #525c87;
+  --secondary: #565249;
   --secondary-foreground: #ffffff;
 
-  --muted: #eeedf7;
-  --muted-foreground: #444653;
+  --muted: #f1eee7;
+  --muted-foreground: #6b6558;
 
-  --accent: #c7d2fe;
-  --accent-foreground: #1e1b4b;
+  --accent: #e4e0d6;
+  --accent-foreground: #1c1a17;
 
-  --destructive: #dc2626;
-  --border: #c4c5d5;
-  --ring: #1e3a8a;
+  --destructive: #9a3324;
+  --border: #e4e0d6;
+  --ring: #1f4d36;
 
-  --surface: #fbf8ff;
-  --surface-container: #eeedf7;
-  --surface-container-low: #f4f2fc;
-  --surface-container-high: #e8e7f1;
+  --surface: #faf8f4;
+  --surface-container: #f1eee7;
+  --surface-container-low: #f6f4ef;
+  --surface-container-high: #eae6db;
   --surface-container-lowest: #ffffff;
-  --on-surface: #1a1b22;
-  --on-surface-variant: #444653;
-  --outline: #757684;
-  --outline-variant: #c4c5d5;
-  --tertiary: #611e00;
-  --tertiary-fixed: #ffdbce;
+  --on-surface: #1c1a17;
+  --on-surface-variant: #6b6558;
+  --outline: #9c9686;
+  --outline-variant: #e4e0d6;
+  --tertiary: #1f4d36;
+  --tertiary-fixed: #e4e0d6;
 
-  --hero-from: #0a0e27;
-  --hero-to: #1e1b4b;
+  --hero-from: #14130f;
+  --hero-to: #1c1a17;
 
-  --success: #059669;
-  --success-subtle: rgb(5 150 105 / 0.12);
-  --warning: #d97706;
-  --warning-subtle: rgb(217 119 6 / 0.12);
+  --success: #1f4d36;
+  --success-subtle: rgb(31 77 54 / 0.10);
+  --warning: #8a5a1f;
+  --warning-subtle: rgb(138 90 31 / 0.10);
 }
 
 .dark {
-  --background: #18181b;
-  --foreground: #e4e4e7;
-  --card: #27272a;
-  --card-foreground: #e4e4e7;
-  --primary: #6b8aff;
-  --primary-foreground: #ffffff;
-  --primary-container: #3b52c7;
-  --secondary: #a1a1aa;
-  --secondary-foreground: #ffffff;
-  --muted: #27272a;
-  --muted-foreground: #a1a1aa;
-  --accent: #3d4670;
-  --accent-foreground: #e4e4e7;
-  --destructive: #ff6b6b;
-  --border: #3f3f46;
-  --ring: #6b8aff;
+  --background: #14130f;
+  --foreground: #ede9e0;
+  --card: #1c1b17;
+  --card-foreground: #ede9e0;
+  --primary: #4a8868;
+  --primary-foreground: #0e1a13;
+  --primary-container: #5e9c7c;
+  --primary-vibrant: #4a8868;
+  --secondary: #a39c8c;
+  --secondary-foreground: #14130f;
+  --muted: #232019;
+  --muted-foreground: #a39c8c;
+  --accent: #312d24;
+  --accent-foreground: #ede9e0;
+  --destructive: #c4654f;
+  --border: #312d24;
+  --ring: #4a8868;
 
-  --surface: #18181b;
-  --surface-container-lowest: #1c1c1f;
-  --surface-container-low: #212124;
-  --surface-container: #27272a;
-  --surface-container-high: #2d2d31;
-  --on-surface: #e4e4e7;
-  --on-surface-variant: #a1a1aa;
-  --outline: #71717a;
-  --outline-variant: #52525b;
-  --tertiary: #d89a7f;
+  --surface: #14130f;
+  --surface-container-lowest: #18170f;
+  --surface-container-low: #1c1b17;
+  --surface-container: #232019;
+  --surface-container-high: #2a261d;
+  --on-surface: #ede9e0;
+  --on-surface-variant: #a39c8c;
+  --outline: #6f6859;
+  --outline-variant: #312d24;
+  --tertiary: #4a8868;
+  --tertiary-fixed: #312d24;
 
-  --hero-from: #050812;
-  --hero-to: #0f172a;
+  --hero-from: #14130f;
+  --hero-to: #1c1b17;
+
+  --success: #4a8868;
+  --success-subtle: rgb(74 136 104 / 0.12);
+  --warning: #b08245;
+  --warning-subtle: rgb(176 130 69 / 0.12);
 }
 
 @layer base {
@@ -160,8 +167,8 @@
 
   h1, h2, h3, h4, h5 {
     font-family: var(--font-heading);
-    font-weight: 700;
-    letter-spacing: -0.025em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
     line-height: 1.12;
   }
 
@@ -171,7 +178,7 @@
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 4px;
   }
   .hero-gradient :focus-visible,
   header :focus-visible {
@@ -179,14 +186,10 @@
   }
 }
 
-/* Hero gradient com profundidade — azul Yale + indigo + warm flare */
+/* Hero sólido, sem gradiente. Confiança não precisa de luz de festa (Rams). */
 .hero-gradient {
-  background:
-    radial-gradient(ellipse 80% 60% at 20% 0%, rgba(99, 102, 241, 0.32) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 50% at 90% 100%, rgba(244, 114, 182, 0.14) 0%, transparent 55%),
-    radial-gradient(ellipse 70% 60% at 50% 110%, rgba(59, 130, 246, 0.18) 0%, transparent 60%),
-    linear-gradient(135deg, var(--hero-from) 0%, var(--hero-to) 100%);
-  color: #f5f5fa;
+  background: var(--hero-from);
+  color: #ede9e0;
 }
 
 .btn-primary {
@@ -194,15 +197,14 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: linear-gradient(135deg, var(--primary), var(--primary-container));
+  background: var(--primary);
   color: var(--primary-foreground);
   font-weight: 600;
   padding: 14px 28px;
-  border-radius: 12px;
-  transition: transform 150ms ease, box-shadow 200ms ease;
-  box-shadow: 0 8px 24px rgba(0, 40, 142, 0.18);
+  border-radius: var(--radius-md);
+  transition: background 150ms ease, transform 150ms ease;
 }
-.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 32px rgba(0, 40, 142, 0.28); }
+.btn-primary:hover { background: var(--primary-container); transform: translateY(-1px); }
 .btn-primary:active { transform: translateY(0); }
 
 .btn-ghost {
@@ -217,13 +219,13 @@
 .btn-ghost:hover { color: var(--primary); }
 
 /* Em fundo escuro (hero/CTA) — variação clara */
-.hero-gradient .btn-ghost { color: rgba(255,255,255,0.75); }
+.hero-gradient .btn-ghost { color: rgba(237, 233, 224, 0.75); }
 .hero-gradient .btn-ghost:hover { color: #ffffff; }
 
 .card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-lg);
   padding: 32px;
   transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
   box-shadow: var(--shadow-card);
@@ -239,19 +241,18 @@
   .section-y { padding-top: 9rem; padding-bottom: 9rem; }
 }
 
+/* Label de seção — discreta, sentence case, sem badge uppercase (Rams). */
 .pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  font-weight: 700;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
   padding: 6px 12px;
   border-radius: 999px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
 }
 
-/* Pill wrapper — força quebra de linha + spacing previsível */
 .eyebrow {
   margin-bottom: 1.5rem;
 }
