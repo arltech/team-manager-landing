@@ -64,90 +64,90 @@
   --shadow-glow-primary: none;
 }
 
-/* Team Manager — Premium Minimalista (Rams). Neutros quentes + 1 acento verde. */
+/* Team Manager — Premium Minimalista (Rams). Neutros frios + acento azul do sistema. */
 :root {
-  --background: #faf8f4;
-  --foreground: #1c1a17;
+  --background: #f8f9fb;
+  --foreground: #181b22;
   --card: #ffffff;
-  --card-foreground: #1c1a17;
+  --card-foreground: #181b22;
 
-  --primary: #1f4d36;
+  --primary: #1e3a8a;
   --primary-foreground: #ffffff;
-  --primary-container: #2d6b4a;
-  --primary-vibrant: #1f4d36;
+  --primary-container: #2c4a9e;
+  --primary-vibrant: #1e3a8a;
 
-  --secondary: #565249;
+  --secondary: #4a5163;
   --secondary-foreground: #ffffff;
 
-  --muted: #f1eee7;
-  --muted-foreground: #6b6558;
+  --muted: #eceff4;
+  --muted-foreground: #565d6b;
 
-  --accent: #e4e0d6;
-  --accent-foreground: #1c1a17;
+  --accent: #dde4f2;
+  --accent-foreground: #1e3a8a;
 
-  --destructive: #9a3324;
-  --border: #e4e0d6;
-  --ring: #1f4d36;
+  --destructive: #b42318;
+  --border: #e1e5ec;
+  --ring: #1e3a8a;
 
-  --surface: #faf8f4;
-  --surface-container: #f1eee7;
-  --surface-container-low: #f6f4ef;
-  --surface-container-high: #eae6db;
+  --surface: #f8f9fb;
+  --surface-container: #eceff4;
+  --surface-container-low: #f2f4f8;
+  --surface-container-high: #e4e8ef;
   --surface-container-lowest: #ffffff;
-  --on-surface: #1c1a17;
-  --on-surface-variant: #6b6558;
-  --outline: #9c9686;
-  --outline-variant: #e4e0d6;
-  --tertiary: #1f4d36;
-  --tertiary-fixed: #e4e0d6;
+  --on-surface: #181b22;
+  --on-surface-variant: #565d6b;
+  --outline: #878e9c;
+  --outline-variant: #e1e5ec;
+  --tertiary: #1e3a8a;
+  --tertiary-fixed: #dde4f2;
 
-  --hero-from: #14130f;
-  --hero-to: #1c1a17;
+  --hero-from: #101935;
+  --hero-to: #16213f;
 
-  --success: #1f4d36;
-  --success-subtle: rgb(31 77 54 / 0.10);
-  --warning: #8a5a1f;
-  --warning-subtle: rgb(138 90 31 / 0.10);
+  --success: #047857;
+  --success-subtle: rgb(4 120 87 / 0.10);
+  --warning: #b45309;
+  --warning-subtle: rgb(180 83 9 / 0.10);
 }
 
 .dark {
-  --background: #14130f;
-  --foreground: #ede9e0;
-  --card: #1c1b17;
-  --card-foreground: #ede9e0;
-  --primary: #4a8868;
-  --primary-foreground: #0e1a13;
-  --primary-container: #5e9c7c;
-  --primary-vibrant: #4a8868;
-  --secondary: #a39c8c;
-  --secondary-foreground: #14130f;
-  --muted: #232019;
-  --muted-foreground: #a39c8c;
-  --accent: #312d24;
-  --accent-foreground: #ede9e0;
-  --destructive: #c4654f;
-  --border: #312d24;
-  --ring: #4a8868;
+  --background: #15171c;
+  --foreground: #e6e8ec;
+  --card: #1d2026;
+  --card-foreground: #e6e8ec;
+  --primary: #6b8aff;
+  --primary-foreground: #0a1020;
+  --primary-container: #5570e0;
+  --primary-vibrant: #6b8aff;
+  --secondary: #9aa0ad;
+  --secondary-foreground: #15171c;
+  --muted: #24272e;
+  --muted-foreground: #9aa0ad;
+  --accent: #2a3346;
+  --accent-foreground: #e6e8ec;
+  --destructive: #e06a5d;
+  --border: #2e323b;
+  --ring: #6b8aff;
 
-  --surface: #14130f;
-  --surface-container-lowest: #18170f;
-  --surface-container-low: #1c1b17;
-  --surface-container: #232019;
-  --surface-container-high: #2a261d;
-  --on-surface: #ede9e0;
-  --on-surface-variant: #a39c8c;
-  --outline: #6f6859;
-  --outline-variant: #312d24;
-  --tertiary: #4a8868;
-  --tertiary-fixed: #312d24;
+  --surface: #15171c;
+  --surface-container-lowest: #191b21;
+  --surface-container-low: #1d2026;
+  --surface-container: #24272e;
+  --surface-container-high: #2a2e36;
+  --on-surface: #e6e8ec;
+  --on-surface-variant: #9aa0ad;
+  --outline: #6a7180;
+  --outline-variant: #2e323b;
+  --tertiary: #6b8aff;
+  --tertiary-fixed: #2a3346;
 
-  --hero-from: #14130f;
-  --hero-to: #1c1b17;
+  --hero-from: #0c1424;
+  --hero-to: #101935;
 
-  --success: #4a8868;
-  --success-subtle: rgb(74 136 104 / 0.12);
-  --warning: #b08245;
-  --warning-subtle: rgb(176 130 69 / 0.12);
+  --success: #34b88a;
+  --success-subtle: rgb(52 184 138 / 0.12);
+  --warning: #d99343;
+  --warning-subtle: rgb(217 147 67 / 0.12);
 }
 
 @layer base {
