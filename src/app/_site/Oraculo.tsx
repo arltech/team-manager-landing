@@ -91,7 +91,7 @@ export function Oraculo() {
             </li>
           ))}
         </ul>
-        <p className="tm-oraculo-nota">Vem no plano Oráculo IA, o degrau acima do Inteligência.</p>
+        <p className="tm-oraculo-nota">Vem no plano Oráculo IA, R$ 1.797 por mês, o degrau acima do Inteligência.</p>
       </div>
 
       <figure className="tm-tela tm-video">

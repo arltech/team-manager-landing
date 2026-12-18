@@ -132,7 +132,7 @@ const PLANOS = [
       "Fila de resgate de lead parado",
       "Mapa de carga, distribuição e scripts",
     ],
-    destaque: true,
+    destaque: false,
   },
   {
     nome: "Inteligência",
@@ -145,6 +145,21 @@ const PLANOS = [
       "Financeiro, comissão e contrato pelo WhatsApp",
       "Busca de leads e automações de WhatsApp",
       "Roleta do administrativo e sorteio no evento",
+    ],
+    destaque: true,
+  },
+  {
+    // Mesmas unidades do Inteligencia: o degrau acrescenta o Oraculo, nao
+    // escala. Preco e textos espelham PLANOS.oraculo e planos_precos do app.
+    nome: "Oráculo IA",
+    preco: "1.797",
+    unidades: "6 unidades inclusas",
+    promessa: "A diretoria pergunta e o Oráculo responde.",
+    itens: [
+      "Tudo do Inteligência",
+      "Pergunte em português e receba o número do sistema",
+      "Toda resposta comparada ao período anterior",
+      "A rede ao vivo: matrículas, contratos e funil",
     ],
     destaque: false,
   },
