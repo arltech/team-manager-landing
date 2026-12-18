@@ -106,12 +106,13 @@ const STRUCTURED_DATA = {
       operatingSystem: "Web",
       description: DESCRIPTION,
       url: SITE_URL,
-      // Preco de tabela dos tres degraus. Mesma fonte da secao de planos em
+      // Preco de tabela dos quatro degraus. Mesma fonte da secao de planos em
       // page.tsx; mudou la, muda aqui, senao o rich result mente.
       offers: [
         { nome: "Essencial", preco: "397" },
         { nome: "Performance", preco: "697" },
         { nome: "Inteligência", preco: "1297" },
+        { nome: "Oráculo IA", preco: "1797" },
       ].map(({ nome, preco }) => ({
         "@type": "Offer",
         name: `Team Manager ${nome}`,
