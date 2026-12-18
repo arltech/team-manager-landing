@@ -132,7 +132,7 @@ const PLANOS = [
       "Fila de resgate de lead parado",
       "Mapa de carga, distribuição e scripts",
     ],
-    destaque: true,
+    destaque: false,
   },
   {
     nome: "Inteligência",
@@ -146,7 +146,7 @@ const PLANOS = [
       "Busca de leads e automações de WhatsApp",
       "Roleta do administrativo e sorteio no evento",
     ],
-    destaque: false,
+    destaque: true,
   },
   {
     // Mesmas unidades do Inteligencia: o degrau acrescenta o Oraculo, nao
