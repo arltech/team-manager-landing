@@ -56,6 +56,9 @@
   -webkit-font-smoothing: antialiased;
 }
 
+/* Navegador que ainda estica a pagina mostra o azul da landing, nao o branco. */
+html:has(.tm), body:has(.tm) { background: #0b2470; }
+
 .tm h1, .tm h2, .tm h3 {
   font-family: var(--display);
   font-weight: 400;
@@ -722,3 +725,133 @@
 .tm .tm-oraculo-pontos p { color: var(--texto-claro); font-size: 15.5px; line-height: 1.5; }
 .tm .tm-oraculo-nota { margin-top: 24px; color: var(--texto-fraco); font-size: 14.5px; }
 .tm .tm-oraculo .tm-video-quadro video { object-fit: contain; background: #000; }
+
+/* ── NA SUA IA (Claude e ChatGPT) ─────────────────────────── */
+.tm .tm-minha-ia { display: grid; gap: clamp(36px, 5vw, 60px); align-items: center; }
+.tm .tm-minha-ia > * { min-width: 0; }
+@media (min-width: 1020px) { .tm .tm-minha-ia { grid-template-columns: 1.05fr 0.95fr; } }
+/* No celular o titulo vem antes da conversa. */
+@media (max-width: 1019px) { .tm .tm-conversa { order: 2; } }
+.tm .tm-minha-ia .tm-h2 { font-size: clamp(30px, 3.4vw, 44px); }
+.tm .tm-passos { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 14px; }
+.tm .tm-passos li { display: flex; gap: 14px; align-items: baseline; color: #fff; }
+.tm .tm-passos .num { color: var(--acento); font-size: 22px; min-width: 18px; }
+.tm .tm-conversa { margin: 0; }
+.tm .tm-conversa-topo {
+  display: flex; gap: 22px; padding: 16px 22px; border-radius: 4px 4px 0 0;
+  background: var(--claro-2); color: #1a1b22; font-weight: 700; font-size: 15px;
+}
+.tm .tm-conversa-topo span { display: inline-flex; align-items: center; gap: 8px; }
+.tm .tm-conversa-corpo {
+  background: #fff; color: #1a1b22; padding: 24px 22px 28px; border-radius: 0 0 4px 4px;
+  display: grid; gap: 16px; font-size: 15.5px; line-height: 1.5;
+}
+.tm .tm-fala-eu { justify-self: end; max-width: 88%; background: var(--claro); padding: 14px 16px; border-radius: 4px; }
+.tm .tm-conversa-fonte { font-size: 13.5px; font-weight: 700; color: var(--marca); }
+.tm .tm-fala-ia table { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-variant-numeric: tabular-nums; }
+.tm .tm-fala-ia th, .tm .tm-fala-ia td { text-align: right; padding: 9px 4px; border-bottom: 1px solid var(--claro-2); }
+.tm .tm-fala-ia th:first-child { text-align: left; }
+.tm .tm-fala-ia thead th { font-size: 13px; color: #4a5470; }
+.tm .tm-fala-ia ol { margin: 8px 0 0; padding-left: 20px; list-style: decimal; display: grid; gap: 6px; }
+.tm .tm-conversa figcaption { margin-top: 12px; font-size: 14px; color: var(--texto-fraco); }
+
+/* ── TIMO ─────────────────────────────────────────────────── */
+.tm .tm-timo {
+  margin-top: 2px; display: grid; background: #fff;
+  border: 2px solid var(--claro-linha); border-top: 0;
+}
+.tm .tm-timo-img { width: 100%; height: 100%; max-height: 420px; object-fit: contain; background: #eaf2ff; }
+.tm .tm-timo-texto { padding: 32px 28px; }
+.tm .tm-timo-texto .rotulo { color: #4a5470; }
+.tm .tm-timo-texto h3 { font-size: clamp(28px, 3vw, 38px); margin: 10px 0 14px; }
+.tm .tm-timo-texto > p { color: #4a5470; max-width: 60ch; }
+.tm .tm-zap-conversa { margin-top: 24px; display: grid; gap: 10px; max-width: 460px; font-size: 15.5px; line-height: 1.5; color: #1a1b22; }
+.tm .tm-zap-eu { justify-self: end; background: #d9fdd3; padding: 10px 14px; border-radius: 8px; }
+.tm .tm-zap-timo { justify-self: start; background: var(--claro); padding: 12px 14px; border-radius: 8px; }
+.tm .tm-zap-timo em { display: block; margin-top: 8px; padding-left: 8px; border-left: 3px solid var(--claro-linha); font-style: normal; font-size: 14px; color: #4a5470; }
+.tm .tm-timo-texto > .tm-timo-nota { margin-top: 12px; font-size: 14px; }
+@media (min-width: 860px) {
+  .tm .tm-timo { grid-template-columns: 0.8fr 1.2fr; }
+  .tm .tm-timo-img { max-height: none; }
+  .tm .tm-timo-texto { padding: 44px 40px; }
+}
+
+/* ── TIMO NO CANTO, seguindo o mouse (TimoVivo.tsx) ───────── */
+/* So onde ha mouse e largura: no celular ele cobriria o conteudo. */
+.tm .tm-timo-vivo { display: none; }
+@media (min-width: 1020px) and (hover: hover) {
+  .tm .tm-timo-vivo {
+    display: block; position: fixed; right: 20px; bottom: 16px; z-index: 41; width: 92px;
+    transform-origin: 50% 100%; /* acima do menu (40): ele sai pulando por cima */
+  }
+  /* Sem transicao na troca: ele some do video e aparece aqui no mesmo quadro. */
+  .tm .tm-timo-vivo[data-fora] { visibility: hidden; }
+  .tm .tm-timo-vivo[data-rodape] { opacity: 0; visibility: hidden; transition: opacity 200ms ease, visibility 200ms ease; }
+  .tm .tm-timo-vivo[data-pulando] { pointer-events: none; will-change: transform; }
+}
+@media (min-width: 1500px) and (hover: hover) { .tm .tm-timo-vivo { width: 124px; right: 28px; } }
+.tm .tm-timo-cabeca { position: relative; display: block; transform-origin: 50% 100%; filter: drop-shadow(0 6px 14px rgba(4, 12, 44, 0.45)); }
+.tm .tm-timo-cabeca img { position: relative; display: block; width: 100%; height: auto; max-width: none; }
+.tm .tm-timo-cabeca .tm-timo-topete { position: absolute; inset: 0; transform-origin: 48.08% 14.21%; }
+.tm .tm-timo-mascara {
+  position: absolute; inset: 0;
+  -webkit-mask: url(/timo/cabeca-288.webp) 0 0 / 100% 100%;
+  mask: url(/timo/cabeca-288.webp) 0 0 / 100% 100%;
+}
+.tm .tm-timo-mascara img { transform-origin: 50% 90%; }
+.tm .tm-timo-mascara::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 68%, rgba(6, 14, 60, 0.4) 100%);
+}
+.tm .tm-timo-olho {
+  position: absolute; left: 50.18%; top: 60.84%; border-radius: 9999px;
+  background: radial-gradient(120% 90% at 40% 30%, #fbf6ee 0%, #f0e8dc 55%, #ddd2c2 100%);
+}
+.tm .tm-timo-balao {
+  position: absolute; right: 0; bottom: calc(100% + 12px); width: max-content; max-width: 250px; padding: 12px 16px;
+  border-radius: 14px 14px 3px 14px; background: #fff; color: #4a5470; font-size: 14px; line-height: 1.45;
+  box-shadow: 0 8px 24px rgba(4, 12, 44, 0.28);
+  opacity: 0; visibility: hidden; transition: opacity 160ms ease, visibility 160ms ease;
+}
+.tm .tm-timo-balao strong { display: block; color: var(--marca); font-size: 15px; }
+.tm .tm-timo-vivo[data-falando]:not([data-rodape]) .tm-timo-balao, .tm .tm-timo-vivo:hover .tm-timo-balao, .tm .tm-timo-vivo:focus-visible .tm-timo-balao { opacity: 1; visibility: visible; }
+#timo { scroll-margin-top: 112px; }
+
+/* ── TIMO AVISANDO, em cima do video do hero ──────────────── */
+.tm .tm-hero-cena { min-width: 0; }
+.tm .tm-avisando { display: flex; align-items: flex-end; gap: 18px; padding-left: 14px; }
+.tm .tm-avisando-timo { flex: 0 0 auto; width: clamp(84px, 9vw, 124px); }
+/* Altura de dois avisos reservada: o hero nao pula quando chega o proximo. */
+.tm .tm-avisando-fila {
+  flex: 1; min-width: 0; min-height: 196px; padding-bottom: 20px;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 8px;
+}
+.tm .tm-aviso {
+  display: flex; gap: 12px; align-items: flex-start; padding: 11px 14px;
+  background: #fff; color: #4a5470; border-radius: 14px 14px 14px 3px;
+  font-size: 14px; line-height: 1.4; box-shadow: 0 10px 26px -10px rgba(4, 12, 44, 0.6);
+  animation: tm-aviso-chega 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.tm .tm-aviso svg { flex-shrink: 0; margin-top: 1px; color: var(--marca); }
+.tm .tm-aviso strong { display: block; font-size: 15px; color: var(--marca); }
+.tm .tm-aviso-antigo { animation: tm-aviso-sobe 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes tm-aviso-chega { from { opacity: 0; transform: translate(-14px, 16px) scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes tm-aviso-sobe { from { transform: translateY(66px); } to { opacity: 0.55; transform: scale(0.96); } }
+@media (prefers-reduced-motion: reduce) {
+  .tm .tm-aviso { animation-name: v2-surge; }
+  .tm .tm-aviso-antigo { animation: none; opacity: 0.55; }
+}
+/* No celular o aviso quebra em mais linhas: a reserva e maior. */
+@media (max-width: 599px) {
+  .tm .tm-avisando { padding-left: 4px; gap: 12px; }
+  .tm .tm-avisando-fila { min-height: 248px; }
+}
+
+/* Aviso que se clica: chama para o video ou para o diagnostico. */
+.tm button.tm-aviso, .tm a.tm-aviso { width: 100%; border: 0; text-align: left; font-family: inherit; cursor: pointer; }
+.tm .tm-aviso-chama, .tm a.tm-aviso-chama, .tm a.tm-aviso-chama:hover { background: var(--destaque); color: var(--tinta); }
+.tm button.tm-aviso-chama:hover, .tm a.tm-aviso-chama:hover { background: var(--destaque-hover); }
+.tm .tm-aviso p { margin: 0; }
+.tm .tm-aviso-antigo { pointer-events: none; }
+/* Enquanto ele chama, o botao do video cresce junto. */
+.tm .tm-hero-cena[data-chama] .tm-video-pilula { transform: scale(1.08); }

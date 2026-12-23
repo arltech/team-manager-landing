@@ -146,6 +146,9 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Sem o efeito elastico, na vertical e na lateral: puxar alem da borda
+       descobria uma faixa branca. */
+    overscroll-behavior: none;
     -webkit-font-smoothing: antialiased;
     font-family: var(--font-sans);
   }

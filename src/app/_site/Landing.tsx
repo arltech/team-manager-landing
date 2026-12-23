@@ -4,8 +4,10 @@ import { Ciclo } from "@/app/_site/Ciclo";
 import { Promessa } from "@/app/_site/Promessa";
 import { Modulos } from "@/app/_site/Modulos";
 import { Avisos } from "@/app/_site/Avisos";
-import { VideoInstitucional } from "@/app/_site/VideoInstitucional";
 import { Oraculo } from "@/app/_site/Oraculo";
+import { MinhaIa } from "@/app/_site/MinhaIa";
+import { TimoVivo } from "@/app/_site/TimoVivo";
+import { CenaDoHero } from "@/app/_site/CenaDoHero";
 
 /**
  * A landing, usada pela home e pelas variantes de publico (ver
@@ -283,7 +285,7 @@ export function Landing({ t: variante }: { t?: Partial<Texto> }) {
             </div>
             <p className="tm-hero-nota">{t.nota}</p>
           </div>
-          <VideoInstitucional />
+          <CenaDoHero />
         </div>
       </section>
 
@@ -345,6 +347,13 @@ export function Landing({ t: variante }: { t?: Partial<Texto> }) {
       <section id="oraculo" className="band tm-oraculo-band">
         <div className="shell">
           <Oraculo />
+        </div>
+      </section>
+
+      {/* ── ORÁCULO NA IA DO DIRETOR ── */}
+      <section id="sua-ia" className="band tm-oraculo-band">
+        <div className="shell">
+          <MinhaIa />
         </div>
       </section>
 
@@ -562,6 +571,7 @@ export function Landing({ t: variante }: { t?: Partial<Texto> }) {
         </div>
       </footer>
     </main>
+    <TimoVivo whatsapp={WHATSAPP} />
     </div>
   );
 }
