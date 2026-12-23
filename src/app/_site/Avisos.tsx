@@ -1,4 +1,5 @@
 import { MessageSquare, Users, Bell, Bot } from "lucide-react";
+import { Timo } from "@/app/_site/Timo";
 
 /**
  * O que o sistema manda, para quem e quando.
@@ -65,16 +66,16 @@ export function Avisos() {
         ))}
       </div>
 
+      <Timo />
+
       <div className="tm-ia">
         <Bot size={26} strokeWidth={1.75} aria-hidden="true" />
         <div>
-          <h3 className="tm-ia-titulo">E três agentes trabalhando por baixo</h3>
+          <h3 className="tm-ia-titulo">E a IA trabalhando por baixo</h3>
           <p className="tm-ia-texto">
-            Um lê cada conversa do funil e devolve temperatura, risco e a próxima
-            ação, sem ninguém preencher campo. Outro fecha a semana com uma nota
-            por pessoa, visível só para quem lidera. O terceiro responde no grupo
-            da diretoria, em português, a partir do retrato da rede daquele
-            momento. Quando não tem o dado, ele diz que não tem.
+            Ela lê cada conversa do funil e devolve temperatura, risco e a próxima
+            ação, sem ninguém preencher campo. No fim da semana, fecha uma nota por
+            pessoa, visível só para quem lidera.
           </p>
         </div>
       </div>

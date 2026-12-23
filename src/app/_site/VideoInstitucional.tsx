@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
 import { Volume2, X } from "lucide-react";
 
 /**
@@ -22,7 +22,15 @@ import { Volume2, X } from "lucide-react";
  */
 const VIDEOS = "https://mticvezbaxllzbwkeskc.supabase.co/storage/v1/object/public/site/video";
 
-export function VideoInstitucional() {
+export function VideoInstitucional({
+  ref,
+  aoPassarOMouse,
+  aoFechar,
+}: {
+  ref?: Ref<{ abrir: () => void }>;
+  aoPassarOMouse?: (dentro: boolean) => void;
+  aoFechar?: () => void;
+}) {
   const loop = useRef<HTMLVideoElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const player = useRef<HTMLVideoElement>(null);
@@ -44,6 +52,8 @@ export function VideoInstitucional() {
     if (dialog.current?.open) dialog.current.close();
   }
 
+  useImperativeHandle(ref, () => ({ abrir }));
+
   useEffect(() => {
     const saiuDoFullscreen = () => {
       if (!document.fullscreenElement && dialog.current?.open) fechar();
@@ -54,7 +64,11 @@ export function VideoInstitucional() {
 
   return (
     <figure className="tm-tela tm-video">
-      <div className="tm-video-quadro">
+      <div
+        className="tm-video-quadro"
+        onPointerEnter={() => aoPassarOMouse?.(true)}
+        onPointerLeave={() => aoPassarOMouse?.(false)}
+      >
         <video
           ref={loop}
           src={`${VIDEOS}/institucional-loop.mp4`}
@@ -75,6 +89,7 @@ export function VideoInstitucional() {
       </div>
       <figcaption>
         Telas reais do sistema. Em 3 minutos, do lead na rua ao dinheiro no caixa.
+        Os avisos do Timo são exemplos.
       </figcaption>
 
       <dialog
@@ -84,6 +99,7 @@ export function VideoInstitucional() {
         onClose={() => {
           player.current?.pause();
           tocarLoop();
+          aoFechar?.();
         }}
       >
         <button type="button" className="tm-video-fechar" onClick={fechar} aria-label="Fechar o vídeo">
