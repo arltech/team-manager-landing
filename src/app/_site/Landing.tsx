@@ -137,7 +137,7 @@ const PLANOS = [
   {
     nome: "Inteligência",
     preco: "1.297",
-    unidades: "6 unidades inclusas",
+    unidades: "3 unidades inclusas",
     promessa: "A IA acompanha cada tratativa e o dinheiro aparece no fim.",
     itens: [
       "Tudo do Performance",
@@ -153,7 +153,7 @@ const PLANOS = [
     // escala. Preco e textos espelham PLANOS.oraculo e planos_precos do app.
     nome: "Oráculo IA",
     preco: "1.797",
-    unidades: "6 unidades inclusas",
+    unidades: "3 unidades inclusas",
     promessa: "A diretoria pergunta e o Oráculo responde.",
     itens: [
       "Tudo do Inteligência",

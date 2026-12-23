@@ -27,8 +27,10 @@ const RECUPERAVEL = 0.5; // metade do que se resgataria, porque lead frio conver
 const PLANOS = [
   { nome: "Essencial", mensal: 397, ate: 1 },
   { nome: "Performance", mensal: 697, ate: 3 },
-  { nome: "Inteligência", mensal: 1297, ate: 6 },
+  { nome: "Inteligência", mensal: 1297, ate: 3 },
 ] as const;
+// Espelha planos_precos.unidade_extra do app.
+const UNIDADE_ADICIONAL = 197;
 
 const brl = (n: number) =>
   n.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
@@ -44,8 +46,15 @@ export function Calculadora({ unidadesIniciais = 3 }: { unidadesIniciais?: numbe
   const receita = Math.round(matriculasPerdidas * RECUPERAVEL * ticket);
 
   // O plano comparado e o que cobre o numero de unidades informado, nao um fixo.
+  // Acima de 3, e o Inteligencia mais as unidades adicionais.
   const plano = PLANOS.find((p) => unidades <= p.ate) ?? PLANOS[PLANOS.length - 1];
-  const custoAno = plano.mensal * 12;
+  const adicionais = Math.max(0, unidades - plano.ate);
+  const custoAno = (plano.mensal + adicionais * UNIDADE_ADICIONAL) * 12;
+  const cobertas = plano.ate + adicionais;
+  const nomeDoPlano =
+    adicionais === 0
+      ? plano.nome
+      : `${plano.nome} com ${adicionais} ${adicionais === 1 ? "unidade adicional" : "unidades adicionais"}`;
   const multiplo = receita / custoAno;
 
   return (
@@ -110,8 +119,8 @@ export function Calculadora({ unidadesIniciais = 3 }: { unidadesIniciais?: numbe
           informação e nunca recebem um segundo contato.{" "}
           {multiplo >= 20 ? (
             <>
-              O {plano.nome}, que cobre {plano.ate}{" "}
-              {plano.ate === 1 ? "unidade" : "unidades"}, custa {brl(custoAno)} no
+              O {nomeDoPlano}, que cobre {cobertas}{" "}
+              {cobertas === 1 ? "unidade" : "unidades"}, custa {brl(custoAno)} no
               mesmo período:{" "}
               <strong>
                 {(100 / multiplo).toFixed(1).replace(".", ",")}% do que está indo
@@ -121,14 +130,14 @@ export function Calculadora({ unidadesIniciais = 3 }: { unidadesIniciais?: numbe
             </>
           ) : multiplo >= 1 ? (
             <>
-              O {plano.nome}, que cobre {plano.ate}{" "}
-              {plano.ate === 1 ? "unidade" : "unidades"}, custa {brl(custoAno)} no
+              O {nomeDoPlano}, que cobre {cobertas}{" "}
+              {cobertas === 1 ? "unidade" : "unidades"}, custa {brl(custoAno)} no
               mesmo período: <strong>{multiplo.toFixed(1).replace(".", ",")}x menos</strong>{" "}
               do que está indo embora.
             </>
           ) : (
             <>
-              Nesse volume o {plano.nome} ainda custa mais do que a perda. Vale
+              Nesse volume o {nomeDoPlano} ainda custa mais do que a perda. Vale
               conversar antes de contratar.
             </>
           )}
