@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
+import { randomUUID } from "crypto";
 import { z } from "zod";
-import { getAdminClient } from "@/lib/supabase-admin";
+import { salvarDiagnostico } from "@/lib/diagnostico-banco";
 import { DIAGNOSTICS, DIAGNOSTIC_COPY, type Diagnostic } from "@/lib/quiz-types";
 import { notifyLeadWebhook } from "@/lib/lead-webhook";
 import { sendLeadCapi } from "@/lib/meta-capi";
@@ -51,66 +52,40 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const supabase = getAdminClient();
   const diagnosticBadge =
     DIAGNOSTIC_COPY[diagnostic as Diagnostic]?.badge ?? diagnostic;
 
-  // Dispara webhook + CAPI em paralelo (nenhum bloqueia a resposta ao usuário)
-  const webhookPromise = notifyLeadWebhook({
-    name,
-    whatsapp,
-    networkName,
-    diagnostic,
-    diagnosticBadge,
-  });
-  const capiPromise = eventId
-    ? sendLeadCapi({
-        eventId,
-        whatsapp,
-        name,
-        eventSourceUrl: request.headers.get("referer") ?? undefined,
-        clientIp: request.headers
-          .get("x-forwarded-for")
-          ?.split(",")[0]
-          ?.trim(),
-        userAgent: request.headers.get("user-agent") ?? undefined,
-        fbp: request.cookies.get("_fbp")?.value,
-        fbc: request.cookies.get("_fbc")?.value,
-      })
-    : Promise.resolve();
+  // Dois caminhos para o contato, ao mesmo tempo: banco e aviso no WhatsApp.
+  const [guardado, avisado] = await Promise.all([
+    salvarDiagnostico(quizResponseId ?? randomUUID(), {
+      diagnostico: diagnostic,
+      nome: name,
+      whatsapp,
+      rede: networkName,
+    }),
+    notifyLeadWebhook({ name, whatsapp, networkName, diagnostic, diagnosticBadge }),
+  ]);
 
-  if (!supabase) {
-    console.warn(
-      "[quiz/lead] Supabase not configured — accepting lead without persistence",
-      { whatsapp, diagnostic, networkName }
+  // Os dois falharam: dizer "liberado" aqui perderia o contato sem ninguem saber.
+  if (!guardado && !avisado) {
+    return NextResponse.json(
+      { error: "Não conseguimos registrar seu contato agora. Tenta de novo em um minuto." },
+      { status: 503 }
     );
-    await Promise.all([webhookPromise, capiPromise]);
-    return NextResponse.json({ ok: true, leadId: null, ephemeral: true });
   }
 
-  const { data: lead, error: insertError } = await supabase
-    .from("quiz_leads")
-    .insert({
-      quiz_response_id: quizResponseId ?? null,
+  if (eventId) {
+    await sendLeadCapi({
+      eventId,
       whatsapp,
       name,
-      network_name: networkName ?? null,
-      diagnostic,
-    })
-    .select("id")
-    .single();
-
-  if (insertError || !lead) {
-    // Banco fora não pode perder o lead: o webhook (n8n) e o CAPI já foram
-    // disparados. Aguarda, confirma sucesso e segue, em vez de 500.
-    console.error(
-      "[quiz/lead] insert failed, webhook/CAPI still fired:",
-      insertError
-    );
-    await Promise.all([webhookPromise, capiPromise]);
-    return NextResponse.json({ ok: true, leadId: null, ephemeral: true });
+      eventSourceUrl: request.headers.get("referer") ?? undefined,
+      clientIp: request.headers.get("x-forwarded-for")?.split(",")[0]?.trim(),
+      userAgent: request.headers.get("user-agent") ?? undefined,
+      fbp: request.cookies.get("_fbp")?.value,
+      fbc: request.cookies.get("_fbc")?.value,
+    });
   }
 
-  await Promise.all([webhookPromise, capiPromise]);
-  return NextResponse.json({ ok: true, leadId: lead.id });
+  return NextResponse.json({ ok: true, ephemeral: !guardado });
 }

@@ -6,7 +6,7 @@
  *  - Slack (webhook URL contém hooks.slack.com)
  *  - Genérico (Make, Zapier, n8n, endpoint custom) — recebe o JSON cru
  *
- * Falhas são logadas mas NUNCA bloqueiam a captura do lead.
+ * Falhas são logadas e devolvem false; nunca lançam erro.
  */
 
 type LeadPayload = {
@@ -43,11 +43,11 @@ function buildMessage(p: LeadPayload): string {
   ].join("\n");
 }
 
-export async function notifyLeadWebhook(payload: LeadPayload): Promise<void> {
+export async function notifyLeadWebhook(payload: LeadPayload): Promise<boolean> {
   const url = process.env.LEAD_WEBHOOK_URL;
   if (!url) {
     console.warn("[lead-webhook] LEAD_WEBHOOK_URL not set — skipping");
-    return;
+    return false;
   }
 
   const message = buildMessage(payload);
@@ -75,7 +75,7 @@ export async function notifyLeadWebhook(payload: LeadPayload): Promise<void> {
   }
 
   try {
-    const res = await fetch(url, { method: "POST", headers, body });
+    const res = await fetch(url, { method: "POST", headers, body, signal: AbortSignal.timeout(8000) });
     if (!res.ok) {
       console.error(
         "[lead-webhook] non-2xx response:",
@@ -83,7 +83,9 @@ export async function notifyLeadWebhook(payload: LeadPayload): Promise<void> {
         await res.text().catch(() => "")
       );
     }
+    return res.ok;
   } catch (err) {
     console.error("[lead-webhook] failed:", err);
+    return false;
   }
 }
