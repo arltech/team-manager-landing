@@ -6,15 +6,17 @@ import { Volume2, X } from "lucide-react";
 /**
  * O institucional no lugar do print do hero.
  *
- * Duas fontes de proposito: o loop mudo (720p, sem audio, ~6 MB) toca sozinho
- * no hero, e o completo (1080p com som, ~22 MB) so baixa quando a pessoa pede
- * para ouvir. As legendas estao gravadas no video, entao o loop se entende
- * sem som. Sem poster de proposito: abre direto no video. O loop toca mesmo
+ * Duas fontes de proposito: o loop mudo (720p, sem audio, ~5 MB) toca sozinho
+ * no hero, e o completo (1080p com som, ~47 MB, 6 min) so baixa quando a pessoa
+ * pede para ouvir. O loop tem os textos na tela, entao se entende sem som; a
+ * legenda da fala do completo e o .vtt em public/video (liga no player). Sem poster de proposito: abre direto no video. O loop toca mesmo
  * com prefers-reduced-motion, por decisao do Lucas (26/09): o hero parado
  * parecia quebrado no Mac com "Reduzir movimento" ligado.
  *
  * Os arquivos moram no bucket publico "site" do Supabase do Team Manager, fora
- * do repo e do deploy: trocar o video e subir por cima, com o mesmo nome.
+ * do repo e do deploy. Video novo sobe com nome NOVO e troca aqui (o navegador
+ * guarda o arquivo por um ano; o bucket aceita ate 50 MB). O anterior continua la:
+ * institucional.mp4 e institucional-loop.mp4.
  *
  * "Ouvir" abre um dialog de tela inteira e pede fullscreen do navegador. Sair
  * do fullscreen (Esc) fecha o dialog junto; no iPhone, que nao faz fullscreen
@@ -71,7 +73,7 @@ export function VideoInstitucional({
       >
         <video
           ref={loop}
-          src={`${VIDEOS}/institucional-loop.mp4`}
+          src={`${VIDEOS}/historia-do-bruno-loop.mp4`}
           autoPlay
           muted
           loop
@@ -88,8 +90,8 @@ export function VideoInstitucional({
         </button>
       </div>
       <figcaption>
-        Telas reais do sistema. Em 3 minutos, do lead na rua ao dinheiro no caixa.
-        Os avisos do Timo são exemplos.
+        A história do Bruno em 6 minutos, do lead à matrícula. Pessoas, telas e avisos
+        do Timo são exemplos. A Escuta do WhatsApp é um módulo à parte.
       </figcaption>
 
       <dialog
@@ -107,11 +109,13 @@ export function VideoInstitucional({
         </button>
         <video
           ref={player}
-          src={`${VIDEOS}/institucional.mp4`}
+          src={`${VIDEOS}/historia-do-bruno.mp4`}
           controls
           playsInline
           preload="none"
-        />
+        >
+          <track kind="captions" src="/video/historia-do-bruno.vtt" srcLang="pt-BR" label="Português" />
+        </video>
       </dialog>
     </figure>
   );

@@ -689,6 +689,8 @@ html:has(.tm), body:has(.tm) { background: #0b2470; }
   display: flex; align-items: center; justify-content: center;
   background: transparent; cursor: pointer;
 }
+/* No hero a pilula desce para a base: os titulos do filme ficam na metade de cima. */
+.tm .tm-hero-cena .tm-video-play { align-items: flex-end; padding-bottom: 10px; }
 .tm .tm-video-play:focus-visible { outline: 3px solid var(--destaque); outline-offset: -3px; }
 .tm .tm-video-pilula {
   background: var(--destaque); color: var(--tinta); font-weight: 700;
