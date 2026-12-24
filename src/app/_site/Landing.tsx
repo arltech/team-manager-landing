@@ -201,7 +201,7 @@ const FAQ: Texto["faq"] = [
 const PADRAO: Texto = {
   sub: "A operação comercial inteira da sua rede em um sistema: captura na rua, CRM, cobrança automática do follow-up, contrato assinado no celular e a receita no fim. Sem planilha em cada unidade.",
   ctaHero: "Fazer o diagnóstico da minha rede",
-  nota: "Diagnóstico leva 2 minutos e não pede cadastro. Garantia de 30 dias. Setup em 72 horas.",
+  nota: "Diagnóstico leva 2 minutos, sem criar conta. Garantia de 30 dias. Setup em 72 horas.",
   doresTitulo: "Alguma dessas é a sua segunda-feira?",
   doresLead: "Se você precisa perguntar para saber o que aconteceu na semana, o problema não é a sua equipe. É que a resposta não mora em lugar nenhum.",
   dores: DORES,
@@ -212,7 +212,7 @@ const PADRAO: Texto = {
   garantia: "Se em 30 dias você não conseguir ver o funil de todas as unidades sem perguntar a ninguém, devolvemos tudo. Sem perguntas.",
   faqTitulo: "As sete que mais aparecem",
   faq: FAQ,
-  finalTitulo: ["Cinco perguntas. Dois minutos.", "Sem cadastro."],
+  finalTitulo: ["Cinco perguntas. Dois minutos.", "Sem criar conta."],
   finalLead: "O diagnóstico devolve onde a sua rede está perdendo visibilidade e um plano de ação em três passos. Se fizer sentido, a gente conversa depois disso.",
   ctaFinal: "Fazer o diagnóstico agora",
   rodape: "Sistema de operação para redes com várias unidades",

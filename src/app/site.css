@@ -699,19 +699,83 @@ html:has(.tm), body:has(.tm) { background: #0b2470; }
 }
 @media (max-width: 599px) { .tm .tm-video-pilula { min-height: 44px; padding-inline: 18px; font-size: 14.5px; } }
 .tm .tm-video-play:hover .tm-video-pilula { background: var(--destaque-hover); transform: scale(1.04); }
+.tm .tm-video-play:active .tm-video-pilula { transform: scale(0.95); }
+/* Enquanto a janela esta aberta, o lugar do quadro fica vago e o Timo do hero se abaixa: os dois foram para la. */
+.tm .tm-video-quadro[data-saiu] > * { visibility: hidden; }
+.tm .tm-avisando-timo { transition: translate 160ms ease-in, opacity 160ms ease-in; }
+.tm .tm-hero-cena:has(.tm-video-quadro[data-saiu]) .tm-avisando-timo { translate: 0 45%; opacity: 0; }
+
+/* Janela do video: a pagina continua atras. A altura desconta o Timo em cima e o rodape embaixo. */
+html:has(.tm-video-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .tm .tm-video-dialog {
-  width: 100vw; height: 100dvh; max-width: none; max-height: none;
-  margin: 0; padding: 0; border: 0; background: #000;
+  --lado: min(1120px, 100vw - 64px, (100dvh - 268px) * 16 / 9);
+  width: 100vw; height: 100dvh; max-width: none; max-height: none; overflow: hidden;
+  margin: 0; padding: 0; border: 0; background: transparent; color: #fff;
 }
-.tm .tm-video-dialog::backdrop { background: #000; }
-.tm .tm-video-dialog video { width: 100%; height: 100%; object-fit: contain; }
+.tm .tm-video-dialog[open] { display: grid; place-items: center; }
+.tm .tm-video-dialog::backdrop { background: transparent; }
+.tm .tm-video-fundo { position: absolute; inset: 0; background: #050d2e; opacity: 0; transition: opacity 420ms ease-out; }
+.tm .tm-video-dialog:is([data-fase="voando"], [data-fase="aberto"]) .tm-video-fundo { opacity: 0.8; }
+.tm .tm-video-palco { position: relative; width: var(--lado); }
+.tm .tm-video-janela {
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: var(--tinta-2);
+  box-shadow: 0 0 0 1px var(--linha-forte), 0 50px 110px -30px rgba(0, 0, 0, 0.8);
+}
+.tm .tm-video-janela video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.tm .tm-video-foto {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; pointer-events: none; transition: opacity 260ms ease;
+}
+.tm .tm-video-janela[data-carregando] .tm-video-foto { opacity: 1; transition: none; }
+/* So aparece se a internet demorar mais que o voo. */
+.tm .tm-video-carregando {
+  position: absolute; left: 50%; bottom: 24px; translate: -50% 0; padding: 9px 16px; border-radius: 999px;
+  background: rgba(5, 13, 46, 0.82); font-size: 14.5px; opacity: 0; pointer-events: none;
+}
+.tm .tm-video-janela[data-carregando] .tm-video-carregando { opacity: 1; transition: opacity 200ms ease 1.4s; }
+
+/* Quem chega depois do pouso: Timo, X e rodape, nessa ordem. Na saida, somem antes do voo. */
+.tm .tm-video-timo {
+  position: absolute; left: 26px; bottom: calc(100% - 8px); width: 96px; visibility: hidden; translate: 0 104%;
+}
+.tm .tm-video-timo img { border: 0; box-shadow: none; background: none; } /* .tm-tela img poe moldura de print */
+.tm .tm-video-dialog[data-fase="aberto"] .tm-video-timo { visibility: visible; translate: none; transition: translate 560ms cubic-bezier(0.3, 1.25, 0.5, 1); }
+.tm .tm-video-dialog[data-fase="fechando"] .tm-video-timo { transition: translate 120ms ease-in, visibility 0s 120ms; }
+.tm .tm-video-palco > .tm-video-janela { z-index: 1; }
 .tm .tm-video-fechar {
-  position: absolute; top: 16px; right: 16px; z-index: 1;
+  position: absolute; right: 0; top: -58px; z-index: 2;
   width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   background: rgba(255, 255, 255, 0.16); color: #fff;
 }
 .tm .tm-video-fechar:hover { background: rgba(255, 255, 255, 0.28); }
+.tm .tm-video-rodape {
+  position: absolute; left: 0; right: 0; top: calc(100% + 20px); z-index: 2; /* acima da sombra da janela */
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.tm .tm-video-rodape p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--texto-claro); }
+.tm .tm-video-rodape strong { display: block; font-size: 17px; color: #fff; }
+.tm .tm-video-rodape .btn { flex: 0 0 auto; }
+.tm :is(.tm-video-fechar, .tm-video-rodape) { opacity: 0; transition: opacity 120ms ease-in, translate 120ms ease-in, background 150ms ease; }
+.tm .tm-video-rodape { translate: 0 14px; }
+.tm .tm-video-dialog[data-fase="aberto"] :is(.tm-video-fechar, .tm-video-rodape) {
+  opacity: 1; translate: none; transition: opacity 320ms ease-out 90ms, translate 420ms cubic-bezier(0.22, 1, 0.36, 1) 90ms, background 150ms ease;
+}
+.tm .tm-video-dialog[data-fase="aberto"] .tm-video-rodape { transition-delay: 180ms; }
+@media (max-width: 699px) {
+  .tm .tm-video-dialog { --lado: min(100vw - 20px, (100dvh - 300px) * 16 / 9); }
+  .tm .tm-video-timo { left: 16px; width: 80px; }
+  .tm .tm-video-rodape { flex-direction: column; align-items: stretch; gap: 16px; }
+}
+/* Celular deitado: sobra so a janela, com o X do lado. */
+@media (max-height: 480px) {
+  .tm .tm-video-dialog { --lado: min(100vw - 128px, (100dvh - 24px) * 16 / 9); }
+  .tm :is(.tm-video-timo, .tm-video-rodape) { display: none; }
+  .tm .tm-video-fechar { top: 0; right: -54px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tm .tm-video-dialog[data-fase] :is(.tm-video-timo, .tm-video-rodape, .tm-video-fechar) { translate: none; }
+}
 
 /* ── ORACULO ──────────────────────────────────────────────── */
 /* Linha no topo porque vem logo depois de Modulos, na mesma cor de faixa. */

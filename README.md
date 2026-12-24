@@ -10,7 +10,7 @@ Projeto independente do app SaaS (que vive em `minds-team-manager`).
 
 - Next.js 16 (App Router) + React 19 + TypeScript
 - Tailwind 4 (PostCSS)
-- Supabase (quiz responses + leads)
+- Supabase do Team Manager (guarda o diagnóstico, só escrita)
 - Resend (email transacional pós-quiz)
 - Lucide React (ícones)
 - Motion (animações leves)
@@ -32,11 +32,8 @@ Projeto independente do app SaaS (que vive em `minds-team-manager`).
    # editar com as keys reais
    ```
 
-3. **Migration Supabase:**
-   ```bash
-   # rodar o SQL em supabase/migrations/001_quiz_tables.sql
-   # via Supabase Studio OR supabase CLI
-   ```
+3. **Banco:** a tabela `site_diagnosticos` e a função de gravação moram no repo
+   `team-manager` (`supabase/migrations/*_site_diagnosticos.sql`). Aqui não há migration.
 
 4. **Dev:**
    ```bash
@@ -54,7 +51,7 @@ Projeto independente do app SaaS (que vive em `minds-team-manager`).
 | `/vendas` | Redirect → `/` (canônico SEO/ads) |
 | `/diagnostico` | Quiz 5 perguntas com resultado imediato |
 | `POST /api/quiz/submit` | Salva resposta + retorna diagnóstico |
-| `POST /api/quiz/lead` | Captura email + dispara Resend |
+| `POST /api/quiz/lead` | Guarda o contato + avisa no WhatsApp |
 
 ---
 
@@ -82,7 +79,7 @@ src/
 └── lib/
     ├── quiz-types.ts     — tipos + algoritmo + copy diagnósticos
     ├── email.ts          — helper Resend
-    └── supabase-admin.ts — client service-role
+    └── diagnostico-banco.ts — grava o diagnóstico
 ```
 
 ---
