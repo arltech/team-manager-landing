@@ -26,7 +26,7 @@ const PARA_O_VIDEO: Reacao = { x: 0.7, y: 1 };
 
 const FALAS: Fala[] = [
   { Icone: UserPlus, titulo: "Lead novo do site", texto: "Mariana acabou de chegar e já está com a Ana.", reacao: PARA_O_AVISO },
-  { Icone: CirclePlay, titulo: "Quer entender melhor?", texto: "Assista ao vídeo: em 3 minutos eu mostro tudo.", reacao: PARA_O_VIDEO, acao: "video" },
+  { Icone: CirclePlay, titulo: "Quer entender melhor?", texto: "Assista ao vídeo: em 6 minutos eu mostro tudo.", reacao: PARA_O_VIDEO, acao: "video" },
   { Icone: Flame, titulo: "10 leads hoje", texto: "O time bateu o marco do dia. Bora junto!", reacao: "contente" },
   { Icone: CalendarClock, titulo: "Ana, você tem 3 retornos hoje", texto: "O primeiro é o Rafael. Quer abrir o CRM?", reacao: PARA_O_AVISO },
   { Icone: Lightbulb, titulo: "Dica do Timo", texto: "Comece o dia por quem espera resposta há mais tempo.", reacao: PARA_CIMA },
@@ -36,7 +36,7 @@ const FALAS: Fala[] = [
   { Icone: ChartColumn, titulo: "Resumo das 18h", texto: "10 leads, 2 vendas e 4 retornos em aberto.", reacao: PARA_O_AVISO },
 ];
 const MOUSE_NO_VIDEO: Fala = {
-  Icone: CirclePlay, titulo: "Isso, clica aí!", texto: "São 3 minutos, do lead ao dinheiro no caixa.", reacao: PARA_O_VIDEO, acao: "video",
+  Icone: CirclePlay, titulo: "Isso, clica aí!", texto: "São 6 minutos, do lead à matrícula.", reacao: PARA_O_VIDEO, acao: "video",
 };
 const VIDEO_VISTO: Fala = {
   Icone: Lightbulb, titulo: "E na sua rede, como está?", texto: "Faça o diagnóstico: leva 2 minutos.", reacao: "contente", acao: "diagnostico",
