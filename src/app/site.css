@@ -792,11 +792,11 @@ html:has(.tm), body:has(.tm) { background: #0b2470; }
 @media (min-width: 1500px) and (hover: hover) { .tm .tm-timo-vivo { width: 124px; right: 28px; } }
 .tm .tm-timo-cabeca { position: relative; display: block; transform-origin: 50% 100%; filter: drop-shadow(0 6px 14px rgba(4, 12, 44, 0.45)); }
 .tm .tm-timo-cabeca img { position: relative; display: block; width: 100%; height: auto; max-width: none; }
-.tm .tm-timo-cabeca .tm-timo-topete { position: absolute; inset: 0; transform-origin: 48.08% 14.21%; }
+.tm .tm-timo-cabeca .tm-timo-cabelo { position: absolute; display: block; }
 .tm .tm-timo-mascara {
   position: absolute; inset: 0;
-  -webkit-mask: url(/timo/cabeca-288.webp) 0 0 / 100% 100%;
-  mask: url(/timo/cabeca-288.webp) 0 0 / 100% 100%;
+  -webkit-mask: url(/timo/cabeca-lisa-288.webp) 0 0 / 100% 100%;
+  mask: url(/timo/cabeca-lisa-288.webp) 0 0 / 100% 100%;
 }
 .tm .tm-timo-mascara img { transform-origin: 50% 90%; }
 .tm .tm-timo-mascara::after {

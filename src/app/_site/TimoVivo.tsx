@@ -6,14 +6,13 @@ import {
   NEUTRO, criarAgendaDePiscadas, dois, lerp, lerpOlhar, matrizDoOlho, olharDoMouse, passeio, projetarOlhos, suave,
   type Olhar,
 } from "@/lib/mascote/olhar";
-import {
-  MOLA_PARADA, alvoOcioso, comImpulso, criarAceleracao, passoDaMola, transformDaCabeca,
-} from "@/lib/mascote/mola";
+import { CAIXA_DO_CABELO, criarCabelo, criarForca, criarPintor } from "@/lib/mascote/cabelo";
+import { transformDaCabeca } from "@/lib/mascote/mola";
 
 /**
  * A cabeca viva do Timo, a mesma do Dashboard do app
  * (src/components/dashboard/mascote-assistente.tsx). Olha para o mouse, pisca e o
- * topete balanca. A arte e a conta (src/lib/mascote) sao copias do app: mudou la, copie.
+ * cabelo balanca o tempo todo. A arte e a conta (src/lib/mascote) sao copias do app: mudou la, copie.
  *
  * Com "reduzir movimento" ele ainda segue o mouse (pedido do Lucas, 23/12/2026: e
  * resposta a pessoa, nao animacao sozinha), mas nao pisca, nao passeia e nao balanca.
@@ -36,7 +35,8 @@ export function CabecaDoTimo({ sinal = 0, reacao }: { sinal?: number; reacao?: R
     else espiada.current = { ...reacao, ate: performance.now() + 1500 };
   }, [sinal, reacao]);
   const cabeca = useRef<HTMLSpanElement>(null);
-  const topete = useRef<HTMLImageElement>(null);
+  const cabelo = useRef<HTMLCanvasElement>(null);
+  const cabeloParado = useRef<HTMLImageElement>(null);
   const barriga = useRef<HTMLImageElement>(null);
   const olhos = useRef<(HTMLSpanElement | null)[]>([null, null]);
 
@@ -47,11 +47,13 @@ export function CabecaDoTimo({ sinal = 0, reacao }: { sinal?: number; reacao?: R
     let naTela = true;
     const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const agenda = criarAgendaDePiscadas(20261207);
-    const aceleracao = criarAceleracao();
+    const fios = criarCabelo();
+    const forca = criarForca();
+    let pintar: Awaited<ReturnType<typeof criarPintor>> | null = null;
+    let saiuDaPagina = false;
     const toque = suave(0, 0.45);
     let mouse: { x: number; y: number } | null = null;
     let tocando = false;
-    let mola = MOLA_PARADA;
     let olhar: Olhar = NEUTRO;
     let quadro = 0;
     let anterior: number | null = null;
@@ -96,9 +98,12 @@ export function CabecaDoTimo({ sinal = 0, reacao }: { sinal?: number; reacao?: R
 
       const c = transformDaCabeca(olhar, r, calmo ? 0 : t);
       el.style.transform = `translate(${dois(c.tx)}px, ${dois(c.ty)}px) rotate(${dois(c.rot)}deg) scaleY(${Math.round(c.escalaY * 10000) / 10000})`;
-      if (!calmo && topete.current) {
-        mola = passoDaMola(mola, aceleracao(c.rot, c.tx, r, dt), alvoOcioso(t), dt);
-        topete.current.style.transform = `rotate(${dois(mola.theta)}deg)`;
+      if (pintar) {
+        // sente a cabeca virar e tudo que move o Timo na tela (o pulo, a pagina rolando)
+        const casa = a.getBoundingClientRect();
+        const daRaiz = Math.sin(c.rot * RAD) * r * 1.7; // a cabeca gira pela base
+        fios.passo(dt, forca(casa.left + c.tx + daRaiz, casa.top + c.ty, r, dt));
+        pintar(fios, largura);
       }
       if (barriga.current) {
         const dPitch = Math.sin((olhar.pitch - NEUTRO.pitch) * RAD);
@@ -114,10 +119,22 @@ export function CabecaDoTimo({ sinal = 0, reacao }: { sinal?: number; reacao?: R
       if (e.pointerType !== "touch") mouse = { x: e.clientX, y: e.clientY };
     };
     const saiu = () => { mouse = null; };
-    const toca = () => { tocando = true; mola = comImpulso(mola); };
+    const toca = () => { tocando = true; fios.sacode(); };
     const solta = () => { tocando = false; };
     const visivel = new IntersectionObserver((e) => { naTela = e[e.length - 1].isIntersecting; });
     visivel.observe(a);
+
+    // ate as artes chegarem (ou com "reduzir movimento") fica a imagem parada do mesmo cabelo
+    if (!calmo && cabelo.current) {
+      criarPintor(cabelo.current, "/timo", "/timo/cabeca-lisa-288.webp")
+        .then((p) => {
+          if (saiuDaPagina) return;
+          pintar = p;
+          p(fios, el.offsetWidth || 96);
+          if (cabeloParado.current) cabeloParado.current.style.visibility = "hidden";
+        })
+        .catch(() => {});
+    }
 
     window.addEventListener("pointermove", mover, { passive: true });
     document.documentElement.addEventListener("pointerleave", saiu);
@@ -125,6 +142,7 @@ export function CabecaDoTimo({ sinal = 0, reacao }: { sinal?: number; reacao?: R
     a.addEventListener("pointerleave", solta);
     quadro = requestAnimationFrame(passo);
     return () => {
+      saiuDaPagina = true;
       cancelAnimationFrame(quadro);
       visivel.disconnect();
       window.removeEventListener("pointermove", mover);
@@ -136,14 +154,15 @@ export function CabecaDoTimo({ sinal = 0, reacao }: { sinal?: number; reacao?: R
 
   return (
     <span ref={cabeca} className="tm-timo-cabeca" aria-hidden="true">
-      <Image ref={topete} src="/timo/topete-288.webp" alt="" width={288} height={291} unoptimized className="tm-timo-topete" draggable={false} />
-      <Image src="/timo/cabeca-288.webp" alt="" width={288} height={291} unoptimized draggable={false} />
+      <Image src="/timo/cabeca-lisa-288.webp" alt="" width={288} height={291} unoptimized draggable={false} />
       <span className="tm-timo-mascara">
         <Image ref={barriga} src="/timo/barriga-480.webp" alt="" width={480} height={485} unoptimized draggable={false} />
       </span>
       {[0, 1].map((i) => (
         <span key={i} ref={(n) => { olhos.current[i] = n; }} className="tm-timo-olho" />
       ))}
+      <Image ref={cabeloParado} src="/timo/cabelo-parado.webp" alt="" width={580} height={420} unoptimized className="tm-timo-cabelo" style={CAIXA_DO_CABELO} draggable={false} />
+      <canvas ref={cabelo} className="tm-timo-cabelo" style={CAIXA_DO_CABELO} />
     </span>
   );
 }
